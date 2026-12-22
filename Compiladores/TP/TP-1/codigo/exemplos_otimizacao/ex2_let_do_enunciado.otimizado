@@ -1,0 +1,6 @@
+PUSH 8
+
+
+STORE x
+LOAD x
+PRINT

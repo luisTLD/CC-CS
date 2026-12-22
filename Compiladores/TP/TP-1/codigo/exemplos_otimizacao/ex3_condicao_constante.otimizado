@@ -1,0 +1,10 @@
+PUSH 1
+
+
+JZ FIM
+PUSH 42
+
+
+PRINT
+FIM:
+HALT
