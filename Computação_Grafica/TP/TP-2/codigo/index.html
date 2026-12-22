@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP2 · Rasterizador 2D com Antialiasing</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Rasterizador 2D com Antialiasing</h1>
+    <p>Computação Gráfica · PUC Minas · TP2 — Tulio Gomes Braga e Luis Augusto Starling</p>
+  </div>
+  <button id="btnRender" class="primario">Renderizar</button>
+</header>
+
+<main>
+  <aside>
+    <section>
+      <h2>1. Cena</h2>
+      <label>Exemplo
+        <select id="selCena"></select>
+      </label>
+      <textarea id="txtCena" spellcheck="false" rows="16"></textarea>
+      <div id="erros" class="erros"></div>
+      <details>
+        <summary>Sintaxe</summary>
+        <pre>janela  xmin ymin xmax ymax
+linha   x1 y1 x2 y2            [esp=E]
+circulo cx cy r                [esp=E] [preenchido]
+poligono x1 y1 x2 y2 x3 y3 ... [esp=E] [preenchido]
+# comentário</pre>
+        <p>Coordenadas no <b>mundo</b> (y para cima). <code>esp</code> = espessura em pixels.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>2. Desenhar com o mouse</h2>
+      <div class="ferramentas" id="ferramentas">
+        <button data-f="nenhuma" class="ativo">Nenhuma</button>
+        <button data-f="linha">Reta</button>
+        <button data-f="circulo">Circunferência</button>
+        <button data-f="circuloP">Disco</button>
+        <button data-f="poligono">Polígono</button>
+        <button data-f="poligonoP">Polígono preenchido</button>
+      </div>
+      <label class="linha">Espessura do traço (px)
+        <input type="number" id="inpEsp" value="1" min="0.5" max="10" step="0.5">
+      </label>
+      <p class="dica" id="dica">Escolha uma ferramenta e clique na imagem "Sem antialiasing".</p>
+      <button id="btnDesfazer">Desfazer última primitiva</button>
+    </section>
+
+    <section>
+      <h2>3. Parâmetros</h2>
+      <div class="grade2">
+        <label>Largura (px)<input type="number" id="inpW" value="480" min="16" max="4096"></label>
+        <label>Altura (px)<input type="number" id="inpH" value="300" min="16" max="4096"></label>
+      </div>
+      <h3>Superamostragem (SSAA)</h3>
+      <div class="grade2">
+        <label>Fator k (k×k amostras)
+          <input type="number" id="inpK" value="4" min="1" max="16">
+        </label>
+        <label>Filtro de redução
+          <select id="selFiltroSSAA">
+            <option value="caixa">Caixa (média simples)</option>
+            <option value="tenda">Tenda (média ponderada)</option>
+          </select>
+        </label>
+      </div>
+      <h3>Amostragem por área</h3>
+      <div class="grade2">
+        <label>Filtro
+          <select id="selFiltroArea">
+            <option value="cone">Cônico (ponderada)</option>
+            <option value="caixa">Caixa (não ponderada)</option>
+          </select>
+        </label>
+        <label>Raio do cone (px)
+          <input type="number" id="inpRaio" value="1" min="0.5" max="3" step="0.1">
+        </label>
+      </div>
+      <label class="linha">Zoom da lupa
+        <input type="number" id="inpZoom" value="8" min="2" max="24">
+      </label>
+    </section>
+  </aside>
+
+  <div class="resultados">
+    <div class="paineis">
+      <figure data-metodo="sem">
+        <figcaption><b>Sem antialiasing</b><span class="info"></span></figcaption>
+        <canvas></canvas>
+        <button class="baixar">Exportar PNG</button>
+      </figure>
+      <figure data-metodo="ssaa">
+        <figcaption><b>Superamostragem</b><span class="info"></span></figcaption>
+        <canvas></canvas>
+        <button class="baixar">Exportar PNG</button>
+      </figure>
+      <figure data-metodo="area">
+        <figcaption><b>Amostragem por área</b><span class="info"></span></figcaption>
+        <canvas></canvas>
+        <button class="baixar">Exportar PNG</button>
+      </figure>
+    </div>
+    <div class="lupa">
+      <p>Lupa: passe o mouse sobre qualquer imagem para comparar a mesma região ampliada (sem interpolação).</p>
+      <div class="lupas">
+        <figure><canvas id="lupa0" width="240" height="240"></canvas><figcaption>Sem AA</figcaption></figure>
+        <figure><canvas id="lupa1" width="240" height="240"></canvas><figcaption>SSAA</figcaption></figure>
+        <figure><canvas id="lupa2" width="240" height="240"></canvas><figcaption>Área</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="rasterizador.js"></script>
+<script src="cenas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
